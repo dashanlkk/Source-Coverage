@@ -1,0 +1,29 @@
+name: source-coverage-gate
+author: dashanlkk
+compatibility:
+  - codex
+  - claude
+  - cursor
+  - gemini
+  - opencode
+description: >
+  Use when processing long source files or documents where missed chunks are
+  unacceptable, including C++ to Rust migration, translation, code review,
+  audit, and test generation tasks that need deterministic source coverage
+  evidence.
+entry: source-coverage-gate/SKILL.md
+tags:
+  - source-coverage
+  - verification
+  - long-context
+  - skill
+triggers:
+  - Long file processing must prove no chunk was skipped
+  - C++ to Rust migration needs per-chunk coverage claims
+  - Translation, audit, review, or test generation must catch missing input
+  - User asks to verify漏处理,漏翻,漏读,重复 claim,伪造 source_id, or source changes
+files:
+  - source-coverage-gate/SKILL.md
+  - source-coverage-gate/scripts/coverage_chunker.py
+  - source-coverage-gate/scripts/coverage_verify.py
+  - source-coverage-gate/references/claim-schema.md
